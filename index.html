@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natália Baraldi Cunha | Nutricionista Clínica e Oncológica em Bauru</title>
+<meta name="description" content="Natália Baraldi Cunha, nutricionista clínica e oncológica em Bauru - SP. Avaliação nutricional, orientação alimentar e acompanhamento individualizado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#5b2a3c;
+    --wine-dark:#3e1b29;
+    --gold:#b8956a;
+    --gold-light:#d9c3a3;
+    --cream:#faf6f1;
+    --sand:#f1e8de;
+    --text:#3b3236;
+    --muted:#7a6e72;
+    --white:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',sans-serif;font-weight:300;color:var(--text);background:var(--cream);line-height:1.75;font-size:16px}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.2;color:var(--wine-dark)}
+  .container{width:min(1140px,90%);margin:0 auto}
+
+  /* Aviso de proposta */
+  .proposal{background:var(--wine-dark);color:var(--gold-light);text-align:center;font-size:.78rem;letter-spacing:.06em;padding:.55rem 1rem}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,246,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(184,149,106,.25)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--wine-dark);line-height:1.1}
+  .logo small{display:block;font-family:'Montserrat',sans-serif;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-top:.2rem}
+  .menu{display:flex;gap:2rem;list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .menu a{position:relative;padding-bottom:4px;transition:color .3s}
+  .menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+  .menu a:hover{color:var(--wine)}
+  .menu a:hover::after{width:100%}
+  .toggle{display:none;background:none;border:0;cursor:pointer;width:30px;height:22px;position:relative}
+  .toggle span{position:absolute;left:0;width:100%;height:1.5px;background:var(--wine-dark);transition:.3s}
+  .toggle span:nth-child(1){top:0}.toggle span:nth-child(2){top:10px}.toggle span:nth-child(3){top:20px}
+
+  .btn{display:inline-block;padding:1rem 2.2rem;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:all .35s;border:1px solid var(--wine)}
+  .btn-solid{background:var(--wine);color:var(--white)}
+  .btn-solid:hover{background:var(--wine-dark);border-color:var(--wine-dark)}
+  .btn-line{color:var(--wine)}
+  .btn-line:hover{background:var(--wine);color:var(--white)}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:7rem 0 6rem;background:linear-gradient(135deg,var(--cream) 0%,var(--sand) 100%)}
+  .hero::before{content:"";position:absolute;right:-180px;top:-120px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(184,149,106,.35)}
+  .hero::after{content:"";position:absolute;right:-90px;top:-30px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(91,42,60,.08),transparent 70%)}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:4rem;align-items:center}
+  .eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;display:flex;align-items:center;gap:.9rem}
+  .eyebrow::before{content:"";width:40px;height:1px;background:var(--gold)}
+  .hero h1{font-size:clamp(2.6rem,5.5vw,4.4rem);margin:1.3rem 0 1.4rem}
+  .hero h1 em{font-style:italic;color:var(--wine)}
+  .hero p{max-width:520px;color:var(--muted);margin-bottom:2.4rem}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+  .hero-card{background:var(--white);padding:3rem 2.5rem;border:1px solid rgba(184,149,106,.3);position:relative;text-align:center}
+  .hero-card::before{content:"";position:absolute;inset:12px;border:1px solid rgba(184,149,106,.25);pointer-events:none}
+  .monogram{font-family:'Cormorant Garamond',serif;font-size:4.5rem;color:var(--wine);font-style:italic;line-height:1}
+  .hero-card .name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--wine-dark);margin:1rem 0 .3rem}
+  .hero-card .role{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .hero-card .divider{width:50px;height:1px;background:var(--gold);margin:1.5rem auto}
+  .hero-card .place{font-size:.85rem;color:var(--muted)}
+
+  section{padding:6.5rem 0}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 4rem}
+  .section-head .eyebrow{justify-content:center}
+  .section-head .eyebrow::after{content:"";width:40px;height:1px;background:var(--gold)}
+  .section-head h2{font-size:clamp(2.1rem,4vw,3rem);margin:1rem 0}
+  .section-head p{color:var(--muted)}
+
+  /* Sobre */
+  .about{background:var(--white)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .about-visual{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,var(--wine) 0%,var(--wine-dark) 100%);display:flex;align-items:center;justify-content:center;padding:3rem}
+  .about-visual::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold);z-index:-1}
+  .about-visual blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.6rem,2.6vw,2.2rem);color:var(--cream);text-align:center;line-height:1.4}
+  .about-visual blockquote span{display:block;width:40px;height:1px;background:var(--gold);margin:1.6rem auto 0}
+  .about-text h2{font-size:clamp(2.1rem,4vw,3rem);margin:1rem 0 1.5rem}
+  .about-text p{color:var(--muted);margin-bottom:1.2rem}
+  .exp{margin-top:2rem;border-top:1px solid var(--sand);padding-top:1.8rem}
+  .exp h3{font-size:1.35rem;margin-bottom:1rem}
+  .exp ul{list-style:none}
+  .exp li{display:flex;gap:.9rem;align-items:flex-start;padding:.55rem 0;font-size:.95rem}
+  .exp li::before{content:"";flex:0 0 8px;height:8px;margin-top:.6rem;border:1px solid var(--gold);transform:rotate(45deg)}
+
+  /* Serviços */
+  .services{background:var(--cream)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .card{background:var(--white);padding:2.6rem 2.2rem;border:1px solid rgba(184,149,106,.2);transition:all .4s;position:relative}
+  .card::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:width .4s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(62,27,41,.08)}
+  .card:hover::after{width:100%}
+  .card .num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold-light);font-style:italic;line-height:1}
+  .card h3{font-size:1.5rem;margin:1rem 0 .8rem}
+  .card p{font-size:.9rem;color:var(--muted)}
+
+  /* Oncologia destaque */
+  .highlight{background:linear-gradient(135deg,var(--wine) 0%,var(--wine-dark) 100%);color:var(--cream);text-align:center;padding:6rem 0}
+  .highlight .eyebrow{justify-content:center;color:var(--gold-light)}
+  .highlight .eyebrow::before,.highlight .eyebrow::after{background:var(--gold-light)}
+  .highlight .eyebrow::after{content:"";width:40px;height:1px}
+  .highlight h2{color:var(--white);font-size:clamp(2rem,4vw,3rem);max-width:780px;margin:1.2rem auto 1.4rem}
+  .highlight h2 em{color:var(--gold-light)}
+  .highlight p{max-width:640px;margin:0 auto 2.4rem;color:rgba(250,246,241,.8)}
+  .highlight .btn{border-color:var(--gold-light);color:var(--white)}
+  .highlight .btn:hover{background:var(--gold-light);color:var(--wine-dark)}
+
+  /* Como funciona */
+  .steps{background:var(--white)}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;counter-reset:s}
+  .step{text-align:center;padding:0 1rem}
+  .step::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:0 auto 1.5rem;border:1px solid var(--gold);border-radius:50%;font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--wine)}
+  .step h3{font-size:1.45rem;margin-bottom:.7rem}
+  .step p{color:var(--muted);font-size:.92rem}
+
+  /* Contato */
+  .contact{background:var(--sand)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:stretch}
+  .contact-info{background:var(--white);padding:3rem}
+  .contact-info h3{font-size:1.9rem;margin-bottom:2rem}
+  .info{display:flex;gap:1.2rem;margin-bottom:1.8rem}
+  .info svg{flex:0 0 22px;width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5;margin-top:.2rem}
+  .info strong{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:.2rem}
+  .info a:hover{color:var(--wine)}
+  .contact-info .btn{margin-top:1rem;width:100%;text-align:center}
+  .map{min-height:420px;border:0;width:100%;height:100%;filter:grayscale(.35) sepia(.15)}
+
+  footer{background:var(--wine-dark);color:rgba(250,246,241,.7);text-align:center;padding:3rem 0 2.5rem;font-size:.82rem}
+  footer .logo{color:var(--cream);margin-bottom:1rem}
+  footer .note{margin-top:1.4rem;font-size:.72rem;color:var(--gold-light);letter-spacing:.04em}
+
+  .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .3s}
+  .wa:hover{transform:scale(1.08)}
+  .wa svg{width:30px;height:30px;fill:#fff}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:all .9s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero{padding:5rem 0 4.5rem}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .steps-grid{grid-template-columns:1fr;gap:2.5rem}
+    .about-grid{gap:3.5rem}
+    .about-visual{aspect-ratio:auto;min-height:320px;margin:0 18px}
+  }
+  @media (max-width:760px){
+    .toggle{display:block}
+    .menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid rgba(184,149,106,.3);max-height:0;overflow:hidden;transition:max-height .4s}
+    .menu.open{max-height:360px}
+    .menu li{border-top:1px solid rgba(184,149,106,.15)}
+    .menu a{display:block;padding:1rem 5%}
+    .menu a::after{display:none}
+    .grid{grid-template-columns:1fr}
+    section{padding:4.5rem 0}
+    .contact-info{padding:2.2rem 1.6rem}
+    .map{min-height:320px}
+  }
+</style>
+</head>
+<body>
+
+<div class="proposal">Proposta de site não oficial, apresentada para aprovação da profissional.</div>
+
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo">Natália Baraldi Cunha<small>Nutricionista</small></a>
+    <button class="toggle" aria-label="Abrir menu" onclick="document.querySelector('.menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <ul class="menu">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Atendimentos</a></li>
+      <li><a href="#como">Como funciona</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Nutrição clínica e oncológica</span>
+      <h1>Cuidado nutricional <em>individualizado</em> em cada etapa</h1>
+      <p>Avaliação nutricional, orientação alimentar e acompanhamento pensados para a sua realidade, com atenção especial à nutrição oncológica. Atendimento em Bauru - SP.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="https://wa.me/5517981143773?text=Ol%C3%A1%2C%20Nat%C3%A1lia!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agende sua consulta</a>
+        <a class="btn btn-line" href="#servicos">Conheça os atendimentos</a>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <div class="monogram">NB</div>
+      <div class="name">Natália Baraldi Cunha</div>
+      <div class="role">Nutricionista clínica e oncológica</div>
+      <div class="divider"></div>
+      <div class="place">Jardim Paulista · Bauru - SP</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <blockquote>Alimentação também é cuidado.<span></span></blockquote>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">Sobre</span>
+      <h2>Natália Baraldi Cunha</h2>
+      <p>Nutricionista com atuação em nutrição clínica e nutrição oncológica.</p>
+      <p>Cada atendimento parte de uma avaliação nutricional e resulta em orientações e um planejamento alimentar personalizado, com acompanhamento individualizado.</p>
+      <div class="exp">
+        <h3>Experiência profissional</h3>
+        <ul>
+          <li>Hospital das Clínicas de Bauru</li>
+          <li>NAIC Instituto de Câncer de Bauru</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Atendimentos</span>
+      <h2>Áreas de atuação</h2>
+      <p>Serviços oferecidos no acompanhamento nutricional.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal"><div class="num">01</div><h3>Nutrição clínica</h3><p>Atendimento nutricional voltado à saúde e às necessidades clínicas de cada paciente.</p></div>
+      <div class="card reveal"><div class="num">02</div><h3>Nutrição oncológica</h3><p>Acompanhamento nutricional para pessoas que estão passando pelo cuidado oncológico.</p></div>
+      <div class="card reveal"><div class="num">03</div><h3>Avaliação nutricional</h3><p>Análise do estado nutricional como ponto de partida para as orientações.</p></div>
+      <div class="card reveal"><div class="num">04</div><h3>Orientação alimentar</h3><p>Orientações sobre alimentação adequadas à rotina e ao momento de cada pessoa.</p></div>
+      <div class="card reveal"><div class="num">05</div><h3>Acompanhamento individualizado</h3><p>Acompanhamento nutricional contínuo, com atenção às particularidades de cada paciente.</p></div>
+      <div class="card reveal"><div class="num">06</div><h3>Planejamento alimentar</h3><p>Plano alimentar personalizado, construído a partir da avaliação e da sua realidade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="highlight">
+  <div class="container reveal">
+    <span class="eyebrow">Nutrição oncológica</span>
+    <h2>Um olhar atento para a alimentação <em>durante o cuidado oncológico</em></h2>
+    <p>Com experiência no Hospital das Clínicas de Bauru e no NAIC Instituto de Câncer de Bauru, Natália oferece acompanhamento nutricional individualizado para pacientes e familiares.</p>
+    <a class="btn" href="https://wa.me/5517981143773?text=Ol%C3%A1%2C%20Nat%C3%A1lia!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20acompanhamento%20em%20nutri%C3%A7%C3%A3o%20oncol%C3%B3gica." target="_blank" rel="noopener">Fale pelo WhatsApp</a>
+  </div>
+</section>
+
+<section class="steps" id="como">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do primeiro contato ao acompanhamento</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal"><h3>Agendamento</h3><p>Entre em contato pelo WhatsApp para agendar sua consulta.</p></div>
+      <div class="step reveal"><h3>Avaliação nutricional</h3><p>Na consulta é feita a avaliação nutricional e a escuta da sua rotina.</p></div>
+      <div class="step reveal"><h3>Plano e acompanhamento</h3><p>Você recebe orientação e planejamento alimentar personalizados, com acompanhamento individualizado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Contato</span>
+      <h2>Agende sua consulta!</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Informações</h3>
+        <div class="info">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <div><strong>Endereço</strong>R. Alfredo Fontão - Jardim Paulista<br>Bauru - SP, 17017-240</div>
+        </div>
+        <div class="info">
+          <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <div><strong>Telefone / WhatsApp</strong><a href="https://wa.me/5517981143773" target="_blank" rel="noopener">(17) 98114-3773</a></div>
+        </div>
+        <div class="info">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+          <div><strong>Instagram</strong><a href="https://www.instagram.com/dra.natbaraldi.oncologia/" target="_blank" rel="noopener">@dra.natbaraldi.oncologia</a></div>
+        </div>
+        <a class="btn btn-solid" href="https://wa.me/5517981143773?text=Ol%C3%A1%2C%20Nat%C3%A1lia!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      </div>
+      <iframe class="map reveal" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=R.%20Alfredo%20Font%C3%A3o%2C%20Jardim%20Paulista%2C%20Bauru%20-%20SP%2C%2017017-240&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo">Natália Baraldi Cunha<small>Nutricionista clínica e oncológica</small></div>
+    <p>Bauru - SP · (17) 98114-3773</p>
+    <p class="note">Proposta de site não oficial, apresentada para aprovação da profissional.</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5517981143773?text=Ol%C3%A1%2C%20Nat%C3%A1lia!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1.1s-.5-.2-.7.2-.8 1.1-1 1.3-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
+<script>
+  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
